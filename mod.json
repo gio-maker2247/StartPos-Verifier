@@ -1,0 +1,11 @@
+{
+    "geode": "5.10.1",
+    "gd": {
+        "android": "2.2081"
+    },
+    "id": "gio-maker2247.startpos-verifier",
+    "name": "StartPos Verifier",
+    "version": "v1.0.0",
+    "developer": "gio-maker2247",
+    "description": "Allows Geometry Dash levels to be verified while Start Positions are present."
+}
