@@ -5,7 +5,7 @@
     },
     "id": "gio-maker2247.startpos-verifier",
     "name": "StartPos Verifier",
-    "version": "v1.0.1",
+    "version": "v1.0.2",
     "developer": "gio-maker2247",
-    "description": "Allows Geometry Dash levels to be verified while Start Positions are present."
+    "description": "Verify Geometry Dash levels using active Start Positions."
 }
