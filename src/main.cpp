@@ -3,21 +3,42 @@
 
 using namespace geode::prelude;
 
-// A selected Start Position makes PlayLayer mark the run as a test run.
-// The game then refuses to set the level's verified flag on completion.
-// Keep the Start Position active for the entire attempt, but temporarily
-// clear only that test-run flag while the normal completion routine executes.
+// StartPos is selected during setupHasCompleted(). The game normally marks
+// every run that uses it as a test run. Clear that flag immediately AFTER
+// the game has loaded the StartPos, so the player still starts at that object
+// but the attempt is treated as a normal run.
 class $modify(StartPosVerifierPlayLayer, PlayLayer) {
+    void setupHasCompleted() {
+        PlayLayer::setupHasCompleted();
+
+        if (m_startPosObject) {
+            m_isTestMode = false;
+        }
+    }
+
+    // Death/reset can rebuild the attempt state. Re-apply the same rule after
+    // the game's reset routine without changing the selected StartPos.
+    void resetLevel() {
+        PlayLayer::resetLevel();
+
+        if (m_startPosObject) {
+            m_isTestMode = false;
+        }
+    }
+
+    // Final safety check: the normal completion routine must see a regular run.
     void levelComplete() {
         const bool wasTestMode = m_isTestMode;
 
-        if (wasTestMode) {
+        if (m_startPosObject) {
             m_isTestMode = false;
         }
 
         PlayLayer::levelComplete();
 
-        // Restore the runtime state after the game has processed completion.
-        m_isTestMode = wasTestMode;
+        // Restore only if this layer was not using a StartPos.
+        if (!m_startPosObject) {
+            m_isTestMode = wasTestMode;
+        }
     }
 };
